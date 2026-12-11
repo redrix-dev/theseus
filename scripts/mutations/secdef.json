@@ -1,0 +1,714 @@
+[
+ {
+  "name": "broker: host scope check",
+  "file": "internal/telemetry/tools.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestBrokerEnforcesScope",
+  "pairs": [
+   [
+    "if len(in.Scope.Hosts) > 0 && !containsFold(in.Scope.Hosts, req.Host) {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "store: scope hosts applied to queries",
+  "file": "internal/store/evidence.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestBrokerEnforcesScope",
+  "pairs": [
+   [
+    "\tif len(f.Hosts) > 0 {\n\t\tin(\"r.host\", f.Hosts)\n\t}",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "broker: source grant check",
+  "file": "internal/telemetry/tools.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestBrokerEnforcesScope",
+  "pairs": [
+   [
+    "if !containsFold(in.Scope.Sources, req.Source) {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "broker: time window refusal",
+  "file": "internal/telemetry/tools.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestBrokerEnforcesScope",
+  "pairs": [
+   [
+    "rf, err := parseBound(\"time_from\", req.TimeFrom)",
+    "rf, err := int64(0), error(nil)"
+   ],
+   [
+    "rt, err := parseBound(\"time_to\", req.TimeTo)",
+    "rt, err := int64(0), error(nil)"
+   ]
+  ]
+ },
+ {
+  "name": "broker: ev_get scope check",
+  "file": "internal/telemetry/tools.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestBrokerEnforcesScope",
+  "pairs": [
+   [
+    "\t\t\tif !inScope(inc, r) {\n\t\t\t\treturn \"\", b.refuse(d.ID, fmt.Sprintf(\"%s is outside the incident scope (its source",
+    "\t\t\tif false && !inScope(inc, r) {\n\t\t\t\treturn \"\", b.refuse(d.ID, fmt.Sprintf(\"%s is outside the incident scope (its source"
+   ]
+  ]
+ },
+ {
+  "name": "broker: refusals journaled",
+  "file": "internal/telemetry/tools.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestBrokerEnforcesScope",
+  "pairs": [
+   [
+    "\t_ = b.db.AppendJournal(store.JournalEntry{ProjectID: b.sc.ProjectID, Actor: \"broker\"",
+    "\t_ = store.JournalEntry{ProjectID: b.sc.ProjectID, Actor: \"broker\""
+   ],
+   [
+    "Reason: b.sc.Agent + \": \" + reason})",
+    "Reason: b.sc.Agent + \": \" + reason}"
+   ]
+  ]
+ },
+ {
+  "name": "broker: unknown fields refused",
+  "file": "internal/telemetry/tools.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestBrokerRejectsBadInput",
+  "pairs": [
+   [
+    "\tdec.DisallowUnknownFields()\n",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "broker: argument length cap",
+  "file": "internal/telemetry/tools.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestBrokerRejectsBadInput",
+  "pairs": [
+   [
+    "ok && len(s) > maxArg {",
+    "ok && len(s) > maxArg*100 {"
+   ]
+  ]
+ },
+ {
+  "name": "store: LIKE wildcards escaped",
+  "file": "internal/store/evidence.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestBrokerRejectsBadInput",
+  "pairs": [
+   [
+    "return \"%\" + r.Replace(strings.ToLower(s)) + \"%\"",
+    "_ = r; return \"%\" + strings.ToLower(s) + \"%\""
+   ]
+  ]
+ },
+ {
+  "name": "broker: mode check",
+  "file": "internal/telemetry/tools.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestBrokerEnforcesModeAndBudget",
+  "pairs": [
+   [
+    "if !containsFold(d.Modes, in.Mode) {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "broker: query budget",
+  "file": "internal/telemetry/tools.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestBrokerEnforcesModeAndBudget",
+  "pairs": [
+   [
+    "if b.used >= b.Max {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "broker: no incident refused",
+  "file": "internal/telemetry/tools.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestBrokerEnforcesModeAndBudget",
+  "pairs": [
+   [
+    "\tif errors.Is(err, store.ErrNoIncident) {\n\t\treturn store.Incident{}, b.refuse(d.ID, \"this project has no incident yet; the operator imports evidence first\")\n\t}",
+    "\tif errors.Is(err, store.ErrNoIncident) {\n\t\terr = nil\n\t\tin = store.Incident{Mode: \"investigate\"}\n\t}"
+   ]
+  ]
+ },
+ {
+  "name": "decls: side effect must be none",
+  "file": "internal/telemetry/tools.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestDeclarationsAreReadOnly",
+  "pairs": [
+   [
+    "if d.SideEffect != \"none\" {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "tree: time order (pid reuse)",
+  "file": "internal/telemetry/tools.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestProcessTree",
+  "pairs": [
+   [
+    "\t\tif cur.TimeMS > 0 {\n\t\t\tf.ToMS = minNZ(f.ToMS, cur.TimeMS)\n\t\t}\n",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "tree: unknown parent stated",
+  "file": "internal/telemetry/tools.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestProcessTree",
+  "pairs": [
+   [
+    "Ancestry ends here as UNKNOWN, not as absent.",
+    "Ancestry ends here."
+   ]
+  ]
+ },
+ {
+  "name": "sources: missing telemetry named",
+  "file": "internal/telemetry/tools.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestSourcesReports",
+  "pairs": [
+   [
+    "\t\tif len(per) == 0 {\n\t\t\tfmt.Fprintf(&b, \"- %s: NO TELEMETRY",
+    "\t\tif len(per) == 0 {\n\t\t\tcontinue\n\t\t\tfmt.Fprintf(&b, \"- %s: NO TELEMETRY"
+   ]
+  ]
+ },
+ {
+  "name": "normalize: unzoned time flagged",
+  "file": "internal/telemetry/normalize.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestNormalizeNeverInvents",
+  "pairs": [
+   [
+    "return t, TimeAssumedUTC, true",
+    "return t, TimeExplicit, true"
+   ]
+  ]
+ },
+ {
+  "name": "normalize: no category guess",
+  "file": "internal/telemetry/normalize.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestNormalizeNeverInvents",
+  "pairs": [
+   [
+    "\t\treturn \"service_installed\"\n\t}\n\treturn \"\"",
+    "\t\treturn \"service_installed\"\n\t}\n\treturn sysmonCategories[code]"
+   ]
+  ]
+ },
+ {
+  "name": "normalize: 4688 creator pid",
+  "file": "internal/telemetry/normalize.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestWindowsEventXML",
+  "pairs": [
+   [
+    "if np := f[\"newprocessid\"]; np != \"\" {",
+    "if np := f[\"newprocessid\"]; false && np != \"\" {"
+   ]
+  ]
+ },
+ {
+  "name": "normalize: hex pid",
+  "file": "internal/telemetry/normalize.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestWindowsEventXML",
+  "pairs": [
+   [
+    "if strings.HasPrefix(strings.ToLower(s), \"0x\") {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "import: raw kept verbatim (jsonl)",
+  "file": "internal/telemetry/parse.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestScenarioImport",
+  "pairs": [
+   [
+    "\t\traw = bytes.TrimRight(raw, \"\\r\")\n",
+    "\t\traw = bytes.TrimSpace(bytes.ReplaceAll(raw, []byte(\"  \"), []byte(\" \")))\n"
+   ]
+  ]
+ },
+ {
+  "name": "import: rejections kept",
+  "file": "internal/telemetry/import.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestScenarioImport",
+  "pairs": [
+   [
+    "\t\t\tsrc.Rejected = append(src.Rejected, store.Rejected{Ref: it.Ref, Reason: it.Err.Error()})\n",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "store: duplicates not stored",
+  "file": "internal/store/evidence.go",
+  "pkg": "./internal/store/",
+  "run": "TestDuplicateRecords",
+  "pairs": [
+   [
+    "\t\t\tif err == nil {\n\t\t\t\tsrc.Duplicates++",
+    "\t\t\tif false && err == nil {\n\t\t\t\tsrc.Duplicates++"
+   ]
+  ]
+ },
+ {
+  "name": "store: record immutability trigger",
+  "file": "internal/store/evidence.go",
+  "pkg": "./internal/store/",
+  "run": "TestEvidenceAndJournalAreImmutable",
+  "pairs": [
+   [
+    "CREATE TRIGGER IF NOT EXISTS ev_records_immutable_update BEFORE UPDATE ON ev_records\n  BEGIN SELECT RAISE(ABORT, 'evidence records are immutable'); END;\n",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "store: journal append-only trigger",
+  "file": "internal/store/evidence.go",
+  "pkg": "./internal/store/",
+  "run": "TestEvidenceAndJournalAreImmutable",
+  "pairs": [
+   [
+    "CREATE TRIGGER IF NOT EXISTS incident_journal_append_only_delete BEFORE DELETE ON incident_journal\n  BEGIN SELECT RAISE(ABORT, 'the incident journal is append-only'); END;\n",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "store: import rollback",
+  "file": "internal/store/evidence.go",
+  "pkg": "./internal/store/",
+  "run": "TestImportIsAtomic",
+  "pairs": [
+   [
+    "\tif err := fn(tx); err != nil {\n\t\t_ = tx.Rollback()\n\t\treturn err\n\t}",
+    "\tif err := fn(tx); err != nil {\n\t\t_ = tx.Commit()\n\t\treturn err\n\t}"
+   ]
+  ]
+ },
+ {
+  "name": "store: corpus excludes errors",
+  "file": "internal/store/store.go",
+  "pkg": "./internal/store/",
+  "run": "TestCorpusExcludes",
+  "pairs": [
+   [
+    "if pl.Text == \"\" || pl.IsError || NotAcquisition(",
+    "if pl.Text == \"\" || NotAcquisition("
+   ]
+  ]
+ },
+ {
+  "name": "store: corpus excludes harness tools",
+  "file": "internal/store/store.go",
+  "pkg": "./internal/store/",
+  "run": "TestCorpusExcludes",
+  "pairs": [
+   [
+    "return strings.HasPrefix(toolName, \"kb_\") || toolName == \"dispatch_worker\" || toolName == \"plan_emit\"",
+    "return false"
+   ]
+  ]
+ },
+ {
+  "name": "store: corpus call ids per agent",
+  "file": "internal/store/store.go",
+  "pkg": "./internal/store/",
+  "run": "TestCorpusExcludes",
+  "pairs": [
+   [
+    "names[agent+\"|\"+pl.ID] = pl.Name",
+    "names[pl.ID] = pl.Name"
+   ],
+   [
+    "NotAcquisition(names[agent+\"|\"+pl.ID])",
+    "NotAcquisition(names[pl.ID])"
+   ]
+  ]
+ },
+ {
+  "name": "store: mode change needs reason",
+  "file": "internal/store/evidence.go",
+  "pkg": "./internal/store/",
+  "run": "TestIncidentTransitions",
+  "pairs": [
+   [
+    "\t\treturn Incident{}, errors.New(\"a mode change needs a reason\")",
+    "\t\treason = \"\""
+   ]
+  ]
+ },
+ {
+  "name": "engine: Send lane check",
+  "file": "internal/engine/engine.go",
+  "pkg": "./internal/engine/",
+  "run": "TestReadOnlyPackRefusesActingLanes",
+  "pairs": [
+   [
+    "\tif err := p.LaneError(lane); err != nil {\n\t\treturn err\n\t}\n\tif err := e.checkDataPolicy(app, ws); err != nil {",
+    "\t_ = p\n\tif err := e.checkDataPolicy(app, ws); err != nil {"
+   ]
+  ]
+ },
+ {
+  "name": "engine: Send data policy check",
+  "file": "internal/engine/engine.go",
+  "pkg": "./internal/engine/",
+  "run": "TestLocalOnlyRefusesExternalProfile",
+  "pairs": [
+   [
+    "\tif err := e.checkDataPolicy(app, ws); err != nil {\n\t\treturn err\n\t}",
+    "\t_ = e.checkDataPolicy"
+   ]
+  ]
+ },
+ {
+  "name": "config: PermitsProfile",
+  "file": "internal/config/config.go",
+  "pkg": "./internal/engine/",
+  "run": "TestLocalOnlyRefusesExternalProfile",
+  "pairs": [
+   [
+    "if w.DataPolicy == \"local_only\" && !p.Local() {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "config: pack default data policy",
+  "file": "internal/config/config.go",
+  "pkg": "./internal/engine/",
+  "run": "TestLocalOnlyRefusesExternalProfile",
+  "pairs": [
+   [
+    "\t\tDataPolicy:      p.DataPolicy,\n",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "engine: readOnlyFilter",
+  "file": "internal/engine/boundary.go",
+  "pkg": "./internal/engine/",
+  "run": "TestReadOnlyFilter",
+  "pairs": [
+   [
+    "\t\tif !ro {\n\t\t\tdelete(avail, name)",
+    "\t\tif false && !ro {\n\t\t\tdelete(avail, name)"
+   ]
+  ]
+ },
+ {
+  "name": "engine: MCP tools must be on read list",
+  "file": "internal/engine/boundary.go",
+  "pkg": "./internal/engine/",
+  "run": "TestReadOnlyFilter",
+  "pairs": [
+   [
+    "\t\t\tro = ro && reads[name]",
+    "\t\t\tro = ro || reads[name]"
+   ]
+  ]
+ },
+ {
+  "name": "engine: harness exemption (too broad)",
+  "file": "internal/engine/boundary.go",
+  "pkg": "./internal/engine/",
+  "run": "TestReadOnlyFilter",
+  "pairs": [
+   [
+    "\t\tif harness[name] {",
+    "\t\tif harness[name] || strings.HasPrefix(name, \"kb_\") {"
+   ]
+  ]
+ },
+ {
+  "name": "engine: harness exemption (removed)",
+  "file": "internal/engine/boundary.go",
+  "pkg": "./internal/engine/",
+  "run": "TestSecdefInvestigation",
+  "pairs": [
+   [
+    "\t\tif harness[name] {\n\t\t\tcontinue\n\t\t}",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "engine: toolsFor calls readOnlyFilter",
+  "file": "internal/engine/engine.go",
+  "pkg": "./internal/engine/",
+  "run": "TestReadOnlyPackDropsAllowlistedMCPWriteTools",
+  "pairs": [
+   [
+    "\trefused := readOnlyFilter(rc.pack, rc.ws, avail, harness)",
+    "\trefused := map[string]bool{}; _ = harness"
+   ]
+  ]
+ },
+ {
+  "name": "engine: folder write gate",
+  "file": "internal/engine/engine.go",
+  "pkg": "./internal/engine/",
+  "run": "TestReadOnlyPack",
+  "pairs": [
+   [
+    "folderTools(rc.ws.ProjectDir, rc.ws.FolderWrite && !rc.pack.ReadOnly)",
+    "folderTools(rc.ws.ProjectDir, rc.ws.FolderWrite)"
+   ],
+   [
+    "\trefused := readOnlyFilter(rc.pack, rc.ws, avail, harness)",
+    "\trefused := map[string]bool{}; _ = harness"
+   ]
+  ]
+ },
+ {
+  "name": "engine: run_step refusal",
+  "file": "internal/engine/chat.go",
+  "pkg": "./internal/engine/",
+  "run": "TestReadOnlyPackRefusesActingLanes",
+  "pairs": [
+   [
+    "if rc.pack == nil || rc.pack.ReadOnly || !rc.pack.AllowsLane(rc.lane) {",
+    "if rc.pack == nil {"
+   ]
+  ]
+ },
+ {
+  "name": "engine: OpenExecutionThread lane",
+  "file": "internal/engine/chat.go",
+  "pkg": "./internal/engine/",
+  "run": "TestReadOnlyPackRefusesActingLanes",
+  "pairs": [
+   [
+    "\tif err := e.RequireLane(ws, pack.LaneExecution); err != nil {\n\t\treturn store.Thread{}, err",
+    "\tif err := e.RequireLane(ws, pack.LaneStatic); err != nil {\n\t\treturn store.Thread{}, err"
+   ]
+  ]
+ },
+ {
+  "name": "engine: ExecuteProcedure lane",
+  "file": "internal/engine/executor.go",
+  "pkg": "./internal/engine/",
+  "run": "TestReadOnlyPackRefusesActingLanes",
+  "pairs": [
+   [
+    "func (e *Engine) ExecuteProcedure(ws config.Project, planID int64) error {\n\tif err := e.RequireLane(ws, pack.LaneExecution); err != nil {\n\t\treturn err\n\t}",
+    "func (e *Engine) ExecuteProcedure(ws config.Project, planID int64) error {"
+   ]
+  ]
+ },
+ {
+  "name": "engine: ResumeProcedure lane",
+  "file": "internal/engine/executor.go",
+  "pkg": "./internal/engine/",
+  "run": "TestReadOnlyPackRefusesActingLanes",
+  "pairs": [
+   [
+    "func (e *Engine) ResumeProcedure(ws config.Project, planID int64) error {\n\tif err := e.RequireLane(ws, pack.LaneExecution); err != nil {\n\t\treturn err\n\t}",
+    "func (e *Engine) ResumeProcedure(ws config.Project, planID int64) error {"
+   ]
+  ]
+ },
+ {
+  "name": "engine: DraftProcedure lane",
+  "file": "internal/engine/vector.go",
+  "pkg": "./internal/engine/",
+  "run": "TestReadOnlyPackRefusesActingLanes",
+  "pairs": [
+   [
+    "\tif err := e.RequireLane(ws, pack.LaneExecution); err != nil {",
+    "\tif err := e.RequireLane(ws, pack.LaneStatic); err != nil {"
+   ]
+  ]
+ },
+ {
+  "name": "engine: pack reviewer prompt",
+  "file": "internal/engine/review.go",
+  "pkg": "./internal/engine/",
+  "run": "TestSecdefInvestigation",
+  "pairs": [
+   [
+    "\t\tif rc.pack.Prompts.Reviewer != \"\" {",
+    "\t\tif false {"
+   ]
+  ]
+ },
+ {
+  "name": "kb: record binding at record time",
+  "file": "internal/kb/kb.go",
+  "pkg": "./internal/kb/",
+  "run": "TestTelemetryClaimsBind",
+  "pairs": [
+   [
+    "\t\t\tif prov.RequiresRecord {\n\t\t\t\t// The locator must name a real record",
+    "\t\t\tif prov.RequiresRecord && false {\n\t\t\t\t// The locator must name a real record"
+   ]
+  ]
+ },
+ {
+  "name": "kb: record binding at proof time",
+  "file": "internal/kb/kb.go",
+  "pkg": "./internal/kb/",
+  "run": "TestProofReverifies",
+  "pairs": [
+   [
+    "\tif prov, ok := p.Source(f.Source); ok && prov.RequiresRecord {\n\t\t// The record is the only acquisition",
+    "\tif prov, ok := p.Source(f.Source); false && ok && prov.RequiresRecord {\n\t\t// The record is the only acquisition"
+   ]
+  ]
+ },
+ {
+  "name": "kb: digest check in RecordSelection",
+  "file": "internal/kb/kb.go",
+  "pkg": "./internal/kb/",
+  "run": "TestTamperedRecord",
+  "pairs": [
+   [
+    "\tif !store.RecordIntact(rec) {",
+    "\tif false {"
+   ]
+  ]
+ },
+ {
+  "name": "kb: quote must be in the named record",
+  "file": "internal/kb/kb.go",
+  "pkg": "./internal/kb/",
+  "run": "TestTelemetryClaimsBind|TestProofReverifies",
+  "pairs": [
+   [
+    "\tif !strings.Contains(normalizeWS(rec.Raw), q) {",
+    "\tif false {"
+   ]
+  ]
+ },
+ {
+  "name": "api: createThread lane",
+  "file": "internal/api/api.go",
+  "pkg": "./internal/api/",
+  "run": "TestSecdefAPIRefusesActingLanes",
+  "pairs": [
+   [
+    "\tif err := s.E.RequireLane(ws, engine.ThreadLane(in.Kind)); err != nil {",
+    "\tif err := s.E.RequireLane(ws, engine.ThreadLane(\"static\")); err != nil {"
+   ]
+  ]
+ },
+ {
+  "name": "api: scope validation",
+  "file": "internal/api/incident.go",
+  "pkg": "./internal/api/",
+  "run": "TestIncidentEndpoints",
+  "pairs": [
+   [
+    "\tif err := validScope(s.E.DB, ws.ID, in.Scope); err != nil {",
+    "\tif err := error(nil); err != nil {"
+   ]
+  ]
+ },
+ {
+  "name": "api: incident only for telemetry packs",
+  "file": "internal/api/incident.go",
+  "pkg": "./internal/api/",
+  "run": "TestIncidentEndpoints",
+  "pairs": [
+   [
+    "\t\tif n == \"ev_query\" {",
+    "\t\tif n != \"\" {"
+   ]
+  ]
+ },
+ {
+  "name": "report: cited records carried",
+  "file": "internal/incident/report.go",
+  "pkg": "./internal/api/",
+  "run": "TestIncidentReportPreserves",
+  "pairs": [
+   [
+    "\t\t\t\t\tr.Records = append(r.Records, rec)",
+    "\t\t\t\t\t_ = rec"
+   ]
+  ]
+ },
+ {
+  "name": "pack: lanes must include static",
+  "file": "internal/pack/pack.go",
+  "pkg": "./internal/pack/",
+  "run": "TestBoundaryFieldsAreValidated",
+  "pairs": [
+   [
+    "if len(p.Lanes) > 0 && !p.AllowsLane(LaneStatic) {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "pack: data policy validated",
+  "file": "internal/pack/pack.go",
+  "pkg": "./internal/pack/",
+  "run": "TestBoundaryFieldsAreValidated",
+  "pairs": [
+   [
+    "if p.DataPolicy != \"\" && p.DataPolicy != \"local_only\" {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "pack: reviewer contract validated",
+  "file": "internal/pack/pack.go",
+  "pkg": "./internal/pack/",
+  "run": "TestBoundaryFieldsAreValidated",
+  "pairs": [
+   [
+    "\tif r := p.Prompts.Reviewer; r != \"\" {",
+    "\tif r := p.Prompts.Reviewer; false {"
+   ]
+  ]
+ },
+ {
+  "name": "pack: RequiresRecord in merge conflict",
+  "file": "internal/pack/pack.go",
+  "pkg": "./internal/pack/",
+  "run": "TestRequiresRecordConflict",
+  "pairs": [
+   [
+    "d.RequiresSource != s.RequiresSource || d.RequiresRecord != s.RequiresRecord ||",
+    "d.RequiresSource != s.RequiresSource ||"
+   ]
+  ]
+ }
+]

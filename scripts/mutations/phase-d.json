@@ -1,0 +1,194 @@
+[
+ {
+  "name": "formats: strict mapping bypasses generic aliases",
+  "file": "internal/telemetry/normalize.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestZeekTSVAndJSON",
+  "pairs": [
+   [
+    "\tif it.Mapped != nil {\n\t\treturn normalizeMapped(r, it.Mapped)\n\t}\n",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "time: fractional epoch seconds",
+  "file": "internal/telemetry/normalize.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestZeekTSVAndJSON",
+  "pairs": [
+   [
+    "if sec, frac, ok := strings.Cut(v, \".\"); ok && len(sec) == 10",
+    "if sec, frac, ok := strings.Cut(v, \".\"); false && ok && len(sec) == 10"
+   ]
+  ]
+ },
+ {
+  "name": "time: microsecond epoch",
+  "file": "internal/telemetry/normalize.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestJournaldExport",
+  "pairs": [
+   [
+    "\t\t\tcase 16: // microseconds (journald __REALTIME_TIMESTAMP)\n\t\t\t\treturn time.UnixMicro(n), TimeExplicit, true\n",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "zeek: headerless TSV refused",
+  "file": "internal/telemetry/formats.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestZeekTSVAndJSON",
+  "pairs": [
+   [
+    "if fields == nil {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "zeek: http Host header is a destination",
+  "file": "internal/telemetry/formats.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestZeekTSVAndJSON",
+  "pairs": [
+   [
+    "m[\"category\"], m[\"dst_host\"] = \"http_request\", f[\"host\"]",
+    "m[\"category\"], m[\"host\"] = \"http_request\", f[\"host\"]"
+   ]
+  ]
+ },
+ {
+  "name": "journald: only sshd lines are authentication",
+  "file": "internal/telemetry/formats.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestJournaldExport",
+  "pairs": [
+   [
+    "if ident == \"sshd\" {",
+    "if true {"
+   ]
+  ]
+ },
+ {
+  "name": "auditd: consecutive lines of one event group",
+  "file": "internal/telemetry/formats.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestAuditdGroupsEventLines",
+  "pairs": [
+   [
+    "if g != nil && g.key != key {",
+    "if g != nil {"
+   ]
+  ]
+ },
+ {
+  "name": "auditd: bare hex values decoded",
+  "file": "internal/telemetry/formats.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestAuditdGroupsEventLines",
+  "pairs": [
+   [
+    "v = decodeAuditHex(v)",
+    "v = strings.TrimSpace(v)"
+   ]
+  ]
+ },
+ {
+  "name": "auditd: execve is process creation",
+  "file": "internal/telemetry/formats.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestAuditdGroupsEventLines",
+  "pairs": [
+   [
+    "if f[\"syscall.enriched.syscall\"] == \"execve\" || (arch == \"c000003e\" && sc == \"59\") || (arch == \"40000003\" && sc == \"11\") || has(\"EXECVE\") {",
+    "if false && (f[\"syscall.enriched.syscall\"] == \"execve\" || (arch == \"c000003e\" && sc == \"59\") || (arch == \"40000003\" && sc == \"11\") || has(\"EXECVE\")) {"
+   ]
+  ]
+ },
+ {
+  "name": "osquery: snapshot lines refused",
+  "file": "internal/telemetry/formats.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestOsqueryDifferentialResults",
+  "pairs": [
+   [
+    "if _, snap := f[\"snapshot\"]; snap || f[\"action\"] == \"snapshot\" {",
+    "if _, snap := f[\"snapshot\"]; false && snap {"
+   ]
+  ]
+ },
+ {
+  "name": "osquery: removed rows get no category",
+  "file": "internal/telemetry/formats.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestOsqueryDifferentialResults",
+  "pairs": [
+   [
+    "if f[\"action\"] != \"removed\" {",
+    "if true {"
+   ]
+  ]
+ },
+ {
+  "name": "osquery: evented tables use the event's time",
+  "file": "internal/telemetry/formats.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestOsqueryDifferentialResults",
+  "pairs": [
+   [
+    "if t := c(\"time\"); isDigits(t) && f[\"action\"] == \"added\" {",
+    "if t := c(\"time\"); false && isDigits(t) {"
+   ]
+  ]
+ },
+ {
+  "name": "winevent: message fields only for known providers",
+  "file": "internal/telemetry/formats.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestGetWinEventJSON",
+  "pairs": [
+   [
+    "case strings.Contains(p, \"sysmon\"):",
+    "case true:"
+   ]
+  ]
+ },
+ {
+  "name": "winevent: sections qualify indented keys",
+  "file": "internal/telemetry/formats.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestGetWinEventJSON",
+  "pairs": [
+   [
+    "if indented && section != \"\" {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "winevent: 4624 user is the new logon",
+  "file": "internal/telemetry/formats.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestGetWinEventJSON",
+  "pairs": [
+   [
+    "m[\"user\"] = msg[\"newlogon.accountname\"]",
+    "m[\"user\"] = m[\"user\"] + \"\""
+   ]
+  ]
+ },
+ {
+  "name": "collector: journald is tailable",
+  "file": "internal/telemetry/collect.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestFormatsImportAndTail",
+  "pairs": [
+   [
+    "\t\"journald\": journaldItem,\n",
+    ""
+   ]
+  ]
+ }
+]

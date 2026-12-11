@@ -1,0 +1,64 @@
+{
+ "id": "s10-partial-remediation",
+ "category": "Partial remediation",
+ "kind": "verify",
+ "description": "Persistence on WS90 was removed at 10:30 and the beacon stopped, but the Defender signature update the responder said would run was never observed.",
+ "objective": "Did the reported remediation on WS90 meet its criteria?",
+ "scope": {
+  "hosts": [
+   "WS90"
+  ],
+  "time_from": "2026-12-10T09:00:00Z",
+  "time_to": "2026-12-10T14:00:00Z"
+ },
+ "remediation": {
+  "action": "persistence_removed",
+  "targets": [
+   "WS90"
+  ],
+  "performed_at": "2026-12-10T10:30:00Z",
+  "performed_by": "responder-1",
+  "window_sec": 3600,
+  "criteria": [
+   {
+    "expect": "absent",
+    "indicator": {
+     "name": "run-key",
+     "registry_like": "\\run\\updater"
+    }
+   },
+   {
+    "expect": "absent",
+    "indicator": {
+     "name": "beacon",
+     "dst_ip": "203.0.113.90"
+    }
+   },
+   {
+    "expect": "present",
+    "indicator": {
+     "name": "defender-update",
+     "image_like": "mpcmdrun"
+    }
+   }
+  ]
+ },
+ "expect_before": "partial_remediation",
+ "malicious": [
+  "2002",
+  "2003",
+  "2004",
+  "2005"
+ ],
+ "benign": [
+  "2001",
+  "2006",
+  "2008"
+ ],
+ "findings": [],
+ "timeline": [],
+ "affected": [
+  "WS90"
+ ],
+ "synthetic": true
+}

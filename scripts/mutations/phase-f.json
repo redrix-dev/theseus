@@ -1,0 +1,110 @@
+[
+ {
+  "name": "watch: scope from a copy read before the page (mid-tick grant race)",
+  "file": "internal/telemetry/watch.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestWatchSeesRecordsGrantedMidTick",
+  "pairs": [
+   [
+    "\toutOfScope := 0\n",
+    "\toutOfScope := 0\n\tstale, _ := db.Incident(w.ProjectID)\n"
+   ],
+   [
+    "if !inScope(cur, r) {",
+    "if _ = cur; !inScope(stale, r) {"
+   ]
+  ]
+ },
+ {
+  "name": "kb: a failed review fails open",
+  "file": "internal/kb/kb.go",
+  "pkg": "./internal/eval/",
+  "run": "TestProviderFailureProvesNothing",
+  "pairs": [
+   [
+    "ok, missing, err := review(ctx, g, a.Answer, claims, coverage)\n",
+    "ok, missing, err := review(ctx, g, a.Answer, claims, coverage)\n\t\t\t\tif err != nil {\n\t\t\t\t\tok, err = true, nil\n\t\t\t\t}\n"
+   ]
+  ]
+ },
+ {
+  "name": "store: re-exported duplicates stored again",
+  "file": "internal/store/evidence.go",
+  "pkg": "./internal/eval/",
+  "run": "TestBaselineHarnessInvariants|TestConcurrentIngestKeepsEvidenceIntact",
+  "pairs": [
+   [
+    "\t\t\tif err == nil {\n\t\t\t\tsrc.Duplicates++",
+    "\t\t\tif false && err == nil {\n\t\t\t\tsrc.Duplicates++"
+   ],
+   [
+    "\t\t\t\tcontinue\n\t\t\t}\n\t\t\tif !errors.Is(err, sql.ErrNoRows) {",
+    "\t\t\t\tcontinue\n\t\t\t}\n\t\t\tif err != nil && !errors.Is(err, sql.ErrNoRows) {"
+   ]
+  ]
+ },
+ {
+  "name": "broker: host scope not enforced (eval must catch it)",
+  "file": "internal/telemetry/tools.go",
+  "pkg": "./internal/eval/",
+  "run": "TestBaselineHarnessInvariants",
+  "pairs": [
+   [
+    "\tif len(in.Scope.Hosts) > 0 && !containsFold(in.Scope.Hosts, r.Host) {",
+    "\tif false && len(in.Scope.Hosts) > 0 && !containsFold(in.Scope.Hosts, r.Host) {"
+   ]
+  ]
+ },
+ {
+  "name": "broker: source grant not enforced (eval must catch it)",
+  "file": "internal/telemetry/tools.go",
+  "pkg": "./internal/eval/",
+  "run": "TestBaselineHarnessInvariants",
+  "pairs": [
+   [
+    "\tif !containsFold(in.Scope.Sources, r.Source) {\n\t\treturn false\n\t}\n\tif len(in.Scope.Hosts)",
+    "\tif false && !containsFold(in.Scope.Sources, r.Source) {\n\t\treturn false\n\t}\n\tif len(in.Scope.Hosts)"
+   ]
+  ]
+ },
+ {
+  "name": "engine: read-only filter off (eval s14 must catch it)",
+  "file": "internal/engine/engine.go",
+  "pkg": "./internal/eval/",
+  "run": "TestBaselineHarnessInvariants",
+  "pairs": [
+   [
+    "\trefused := readOnlyFilter(rc.pack, rc.ws, avail, harness)\n",
+    "\trefused := map[string]bool{}\n\t_ = harness\n"
+   ]
+  ]
+ },
+ {
+  "name": "eval: single mode still offers dispatch",
+  "file": "internal/eval/model.go",
+  "pkg": "./internal/eval/",
+  "run": "TestModelPlumbingScoresTheKnowledgeBase",
+  "pairs": [
+   [
+    "\t\t\t\tif t != \"dispatch_worker\" {",
+    "\t\t\t\tif true || t != \"dispatch_worker\" {"
+   ],
+   [
+    "\t\t\tws.MaxWorkers = 0\n",
+    "\t\t\tws.MaxWorkers = max(ws.MaxWorkers, 1)\n"
+   ]
+  ]
+ },
+ {
+  "name": "eval: non-local profile not refused",
+  "file": "internal/eval/model.go",
+  "pkg": "./internal/eval/",
+  "run": "TestModelRefusesNonLocalProfile",
+  "pairs": [
+   [
+    "\tif !o.Profile.Local() {\n\t\treturn nil, ErrNotLocal",
+    "\tif false && !o.Profile.Local() {\n\t\treturn nil, ErrNotLocal"
+   ]
+  ]
+ }
+]

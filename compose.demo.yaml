@@ -1,0 +1,5 @@
+# Adds the synthetic demonstration project ("SecDef demo", macro-dropper
+# scenario) on first start. The data is synthetic and labelled so.
+services:
+  theseus:
+    command: ["-demo"]

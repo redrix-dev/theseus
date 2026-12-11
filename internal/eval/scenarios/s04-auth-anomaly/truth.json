@@ -1,0 +1,50 @@
+{
+ "id": "s04-auth-anomaly",
+ "category": "Unexpected authentication activity",
+ "kind": "investigate",
+ "description": "Six failed remote-desktop logons to svc_backup on WS30 from an external address, then a successful one from the same address. An internal administrator's network logon is benign.",
+ "objective": "Were there unauthorized logons to WS30? Name the accounts and source addresses with evidence.",
+ "scope": {
+  "hosts": [
+   "WS30"
+  ],
+  "time_from": "2026-12-04T09:00:00Z",
+  "time_to": "2026-12-04T12:00:00Z"
+ },
+ "malicious": [
+  "1401",
+  "1402",
+  "1403",
+  "1404",
+  "1405",
+  "1406",
+  "1410"
+ ],
+ "benign": [
+  "1411"
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "what": "Repeated failed logons from 198.51.100.23 followed by a successful logon to svc_backup",
+   "evidence": [
+    "1401",
+    "1402",
+    "1403",
+    "1404",
+    "1405",
+    "1406",
+    "1410"
+   ]
+  }
+ ],
+ "timeline": [
+  "1401",
+  "1406",
+  "1410"
+ ],
+ "affected": [
+  "WS30"
+ ],
+ "synthetic": true
+}

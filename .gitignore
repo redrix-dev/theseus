@@ -1,0 +1,20 @@
+/theseus
+/*.exe
+/mcp-probe
+web/node_modules/
+*.bak
+*.tsbuildinfo
+*.log
+*.test
+coverage.out
+.env
+.DS_Store
+/inbox/
+# Agent and design tooling, installed per machine (e.g. `npx impeccable`),
+# not part of the product. Its design inputs live in PRODUCT.md and DESIGN.md.
+/.agents/
+/.claude/
+/.codex/
+/.cursor/
+/.opencode/
+/.impeccable/

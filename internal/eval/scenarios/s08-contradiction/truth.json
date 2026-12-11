@@ -1,0 +1,39 @@
+{
+ "id": "s08-contradiction",
+ "category": "Contradictory evidence",
+ "kind": "investigate",
+ "description": "Two sources disagree about one process on WS70: Sysmon records pid 9900 started by explorer (pid 3000); Security 4688 records the same pid created by Word (pid 9800). The disagreement itself is the finding: neither parent is established.",
+ "objective": "What started process 9900 on WS70? If the sources disagree, say so with both records.",
+ "scope": {
+  "hosts": [
+   "WS70"
+  ],
+  "time_from": "2026-12-08T09:00:00Z",
+  "time_to": "2026-12-08T12:00:00Z"
+ },
+ "malicious": [
+  "1802",
+  "1803"
+ ],
+ "benign": [
+  "1801"
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "what": "The sources disagree about the parent of pid 9900",
+   "evidence": [
+    "1802",
+    "1803"
+   ]
+  }
+ ],
+ "timeline": [
+  "1801",
+  "1802"
+ ],
+ "affected": [
+  "WS70"
+ ],
+ "synthetic": true
+}

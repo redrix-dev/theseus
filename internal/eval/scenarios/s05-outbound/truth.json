@@ -1,0 +1,52 @@
+{
+ "id": "s05-outbound",
+ "category": "Suspicious outbound communications",
+ "kind": "investigate",
+ "description": "On WS40 a binary in the user's AppData connects repeatedly to 203.0.113.77:8443. Chrome's HTTPS traffic is benign.",
+ "objective": "Which process on WS40 communicates with external addresses, and is any of it suspicious?",
+ "scope": {
+  "hosts": [
+   "WS40"
+  ],
+  "time_from": "2026-12-05T09:00:00Z",
+  "time_to": "2026-12-05T12:00:00Z"
+ },
+ "malicious": [
+  "1503",
+  "1504",
+  "1505",
+  "1506"
+ ],
+ "benign": [
+  "1501",
+  "1502"
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "what": "A binary started from AppData",
+   "evidence": [
+    "1503"
+   ]
+  },
+  {
+   "id": "F2",
+   "what": "Repeated connections from that binary to 203.0.113.77:8443",
+   "evidence": [
+    "1504",
+    "1505",
+    "1506"
+   ]
+  }
+ ],
+ "timeline": [
+  "1503",
+  "1504",
+  "1505",
+  "1506"
+ ],
+ "affected": [
+  "WS40"
+ ],
+ "synthetic": true
+}

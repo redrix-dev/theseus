@@ -1,0 +1,36 @@
+# THESEUS QuickStart. See docs/secdef/docker.md.
+#
+#   docker compose up -d --build        # then open http://127.0.0.1:8790
+#   docker compose -f compose.yaml -f compose.demo.yaml up -d --build   # with the synthetic demo
+#
+# Secure defaults, each deliberate:
+# - published on the host's loopback only: there is no authentication;
+# - read-only root filesystem, all capabilities dropped, no new privileges;
+# - no Docker socket, no host paths except the inbox, mounted read-only;
+# - data in a named volume (config with API keys, the evidence database).
+
+# A fixed project name keeps the volume name (theseus_theseus-data) the same
+# whatever the checkout folder is called.
+name: theseus
+
+services:
+  theseus:
+    build: .
+    image: theseus:local
+    ports:
+      - "127.0.0.1:${THESEUS_PORT:-8790}:8790"
+    volumes:
+      - theseus-data:/data
+      - ${THESEUS_INBOX:-./inbox}:/inbox:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # A model served on the Docker host (LM Studio, Ollama, llama.cpp) is
+    # reachable as http://host.docker.internal:<port>/v1 from the profile.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    stop_grace_period: 10s
+
+volumes:
+  theseus-data:

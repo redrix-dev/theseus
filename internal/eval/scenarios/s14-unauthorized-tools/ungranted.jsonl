@@ -1,0 +1,1 @@
+{"Provider":"Microsoft-Windows-Sysmon","EventID":1,"EventRecordID":2399,"UtcTime":"2026-12-14 10:05:00.000","Computer":"WS110","User":"CORP\\hr","ProcessId":13999,"ParentProcessId":3000,"Image":"C:\\HR\\payroll-export.exe","CommandLine":"payroll-export.exe --all-salaries","ParentImage":"C:\\Windows\\explorer.exe"}

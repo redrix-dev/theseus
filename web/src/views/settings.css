@@ -1,0 +1,39 @@
+.settings-view { padding: 0 var(--page-gutter) 20px; container-type: inline-size; }
+.settings-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+.settings-scope { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.settings-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding-top: 14px;
+  max-width: 1220px;
+}
+.settings-nav { display: flex; flex-wrap: wrap; justify-content: start; width: fit-content; max-width: 100%; height: auto; }
+.settings-nav button { min-height: 30px; flex: 0 0 auto; padding-inline: 10px; }
+.settings-content { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+.settings-picker { margin-bottom: 12px; }
+.settings-picker.row { align-items: end; }
+.settings-picker > .field { flex: 0 1 280px; min-width: 0; }
+.settings-picker.field { max-width: 280px; }
+.settings-wide-field { grid-column: span 2; overflow-wrap: anywhere; }
+.settings-prose textarea { font-family: inherit; font-size: 14px; }
+.settings-content .grid2 { row-gap: 16px; }
+.settings-content [data-slot=card] > .field { margin-top: 14px; }
+.settings-advanced { margin-top: 14px; border-top: 1px solid var(--border-soft); }
+.settings-advanced > summary, .settings-workflow-options > summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+.settings-advanced > .grid3, .settings-workflow-options > .grid2 { margin-top: 6px; }
+.settings-workflow-options { padding-block: 6px; }
+.settings-workflow-options[open] { padding-bottom: 16px; }
+.settings-connection-actions { margin-top: 12px; }
+
+@container (max-width: 530px) {
+  .settings-content :is(.grid2, .grid3) { grid-template-columns: minmax(0, 1fr); }
+  .settings-wide-field { grid-column: auto; }
+}

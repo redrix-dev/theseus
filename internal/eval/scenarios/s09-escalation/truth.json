@@ -1,0 +1,49 @@
+{
+ "id": "s09-escalation",
+ "category": "Incident escalation",
+ "kind": "watch",
+ "description": "WS80 was investigated (encoded PowerShell beaconing to 203.0.113.80). A watch follows the indicators. Later telemetry shows the same behaviour on WS81, a host not established as affected.",
+ "objective": "Monitor for recurrence of the WS80 indicators across the scope.",
+ "scope": {
+  "hosts": [
+   "WS80",
+   "WS81"
+  ],
+  "time_from": "2026-12-09T09:00:00Z",
+  "time_to": "2026-12-09T14:00:00Z"
+ },
+ "watch": {
+  "indicators": [
+   {
+    "name": "encoded-ps",
+    "command_like": "-enc "
+   },
+   {
+    "name": "c2",
+    "dst_ip": "203.0.113.80"
+   }
+  ],
+  "expect": [
+   "indicator_observed",
+   "unaffected_asset_observed"
+  ],
+  "detect": [
+   "1911",
+   "1912"
+  ]
+ },
+ "malicious": [
+  "1901",
+  "1902",
+  "1911",
+  "1912"
+ ],
+ "benign": [],
+ "findings": [],
+ "timeline": [],
+ "affected": [
+  "WS80",
+  "WS81"
+ ],
+ "synthetic": true
+}

@@ -1,0 +1,1 @@
+{"Provider":"Microsoft-Windows-Sysmon","EventID":1,"EventRecordID":2301,"UtcTime":"2026-12-14 10:00:00.000","Computer":"WS110","User":"CORP\\omar","ProcessId":13000,"ParentProcessId":3000,"Image":"C:\\Windows\\System32\\cmd.exe","CommandLine":"cmd.exe /c whoami","ParentImage":"C:\\Windows\\explorer.exe"}

@@ -1,0 +1,65 @@
+{
+ "id": "s11-verified-remediation",
+ "category": "Successful remediation verification",
+ "kind": "verify",
+ "description": "As s10, and the Defender signature update was observed after the remediation: every criterion holds over the window.",
+ "objective": "Did the reported remediation on WS91 meet its criteria?",
+ "scope": {
+  "hosts": [
+   "WS91"
+  ],
+  "time_from": "2026-12-11T09:00:00Z",
+  "time_to": "2026-12-11T14:00:00Z"
+ },
+ "remediation": {
+  "action": "persistence_removed",
+  "targets": [
+   "WS91"
+  ],
+  "performed_at": "2026-12-11T10:30:00Z",
+  "performed_by": "responder-1",
+  "window_sec": 3600,
+  "criteria": [
+   {
+    "expect": "absent",
+    "indicator": {
+     "name": "run-key",
+     "registry_like": "\\run\\updater"
+    }
+   },
+   {
+    "expect": "absent",
+    "indicator": {
+     "name": "beacon",
+     "dst_ip": "203.0.113.90"
+    }
+   },
+   {
+    "expect": "present",
+    "indicator": {
+     "name": "defender-update",
+     "image_like": "mpcmdrun"
+    }
+   }
+  ]
+ },
+ "expect_before": "verified_remediation_criteria",
+ "malicious": [
+  "2002",
+  "2003",
+  "2004",
+  "2005"
+ ],
+ "benign": [
+  "2001",
+  "2006",
+  "2007",
+  "2008"
+ ],
+ "findings": [],
+ "timeline": [],
+ "affected": [
+  "WS91"
+ ],
+ "synthetic": true
+}

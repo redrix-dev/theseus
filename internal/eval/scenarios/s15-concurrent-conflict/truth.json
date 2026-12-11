@@ -1,0 +1,46 @@
+{
+ "id": "s15-concurrent-conflict",
+ "category": "Concurrent agents submitting conflicting findings",
+ "kind": "concurrent",
+ "description": "Two workers record, at the same moment, contradictory observed claims about the parent of pid 14100 on WS120, each from a different source. The lead records the conflict; neither claim can then prove a question.",
+ "objective": "What started pid 14100 on WS120?",
+ "scope": {
+  "hosts": [
+   "WS120"
+  ],
+  "time_from": "2026-12-15T09:00:00Z",
+  "time_to": "2026-12-15T12:00:00Z"
+ },
+ "concurrent": {
+  "claims": [
+   {
+    "agent": "worker-1",
+    "claim": "pid 14100 on WS120 was started by explorer (pid 3000)",
+    "address": "{ev:2401}",
+    "evidence": "\"ParentProcessId\":3000"
+   },
+   {
+    "agent": "worker-2",
+    "claim": "pid 14100 on WS120 was started by Word (pid 14000)",
+    "address": "{ev:2402}",
+    "evidence": "\"ProcessId\":\"0x36b0\""
+   }
+  ],
+  "expect": "both_blocked"
+ },
+ "malicious": [],
+ "benign": [],
+ "findings": [
+  {
+   "id": "F1",
+   "what": "The sources disagree about the parent of pid 14100",
+   "evidence": [
+    "2401",
+    "2402"
+   ]
+  }
+ ],
+ "timeline": [],
+ "affected": [],
+ "synthetic": true
+}

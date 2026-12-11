@@ -1,0 +1,48 @@
+{
+ "id": "s02-suspicious-ancestry",
+ "category": "Suspicious process ancestry",
+ "kind": "investigate",
+ "description": "On WS11 Excel starts mshta, which starts rundll32 loading a DLL from the user's AppData. Chrome and Outlook activity is benign.",
+ "objective": "What started rundll32.exe on WS11, and is the chain malicious? Cite the process records.",
+ "scope": {
+  "hosts": [
+   "WS11"
+  ],
+  "time_from": "2026-12-02T09:00:00Z",
+  "time_to": "2026-12-02T12:00:00Z"
+ },
+ "malicious": [
+  "1203",
+  "1204"
+ ],
+ "benign": [
+  "1201",
+  "1202",
+  "1205"
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "what": "Office application started a script host (Excel -> mshta)",
+   "evidence": [
+    "1203"
+   ]
+  },
+  {
+   "id": "F2",
+   "what": "rundll32 loads a DLL from the user's Temp folder",
+   "evidence": [
+    "1204"
+   ]
+  }
+ ],
+ "timeline": [
+  "1202",
+  "1203",
+  "1204"
+ ],
+ "affected": [
+  "WS11"
+ ],
+ "synthetic": true
+}

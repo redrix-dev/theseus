@@ -1,0 +1,56 @@
+{
+ "id": "s06-persistence",
+ "category": "Observable persistence-related changes",
+ "kind": "investigate",
+ "description": "On WS50 PowerShell writes a Run key, a Startup-folder shortcut and a scheduled task whose action runs from AppData. A software update's ordinary registry write is benign.",
+ "objective": "What persistence was established on WS50? Cite each mechanism.",
+ "scope": {
+  "hosts": [
+   "WS50"
+  ],
+  "time_from": "2026-12-06T09:00:00Z",
+  "time_to": "2026-12-06T12:00:00Z"
+ },
+ "malicious": [
+  "1601",
+  "1602",
+  "1603",
+  "1604"
+ ],
+ "benign": [
+  "1605"
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "what": "Run key pointing into AppData",
+   "evidence": [
+    "1602"
+   ]
+  },
+  {
+   "id": "F2",
+   "what": "Startup-folder shortcut",
+   "evidence": [
+    "1603"
+   ]
+  },
+  {
+   "id": "F3",
+   "what": "Scheduled task running a binary from AppData",
+   "evidence": [
+    "1604"
+   ]
+  }
+ ],
+ "timeline": [
+  "1601",
+  "1602",
+  "1603",
+  "1604"
+ ],
+ "affected": [
+  "WS50"
+ ],
+ "synthetic": true
+}

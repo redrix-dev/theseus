@@ -1,0 +1,16 @@
+.git
+web/node_modules
+inbox
+.env
+.claude
+.impeccable
+*.exe
+/theseus
+/mcp-probe
+*.test
+*.log
+.agents
+.codex
+.cursor
+.opencode
+.github

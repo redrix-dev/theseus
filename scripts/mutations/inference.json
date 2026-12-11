@@ -1,0 +1,135 @@
+[
+ {
+  "name": "guard: a denied request is sent anyway",
+  "file": "internal/inference/transport.go",
+  "pkg": "./internal/inference/",
+  "run": "TestGuardSendsNothingWhenDenied",
+  "pairs": [["\tif !res.Allowed {\n\t\tat.Outcome, at.Detail = OutcomeDenied, res.Reason", "\tif false && !res.Allowed {\n\t\tat.Outcome, at.Detail = OutcomeDenied, res.Reason"]]
+ },
+ {
+  "name": "guard: redirects are followed",
+  "file": "internal/inference/transport.go",
+  "pkg": "./internal/inference/",
+  "run": "TestGuardNeverFollowsRedirects",
+  "pairs": [["return fmt.Errorf(\"redirect to %s refused: inference requests never follow redirects\", origin(req.URL))", "return nil"]]
+ },
+ {
+  "name": "transport: environment proxy honoured",
+  "file": "internal/inference/transport.go",
+  "pkg": "./internal/inference/",
+  "run": "TestTransportIgnoresEnvironmentProxy",
+  "pairs": [["t.Proxy = nil", "t.Proxy = http.ProxyFromEnvironment"]]
+ },
+ {
+  "name": "evaluate: unknown location allowed",
+  "file": "internal/inference/policy.go",
+  "pkg": "./internal/inference/",
+  "run": "TestUnknownLocationFailsClosedUnderEveryPolicy",
+  "pairs": [["return deny(\"profile %q has no declared execution location; an unknown location is refused\", p.Profile)", "res.Allowed = true\n\t\treturn res"]]
+ },
+ {
+  "name": "evaluate: local device not checked for loopback",
+  "file": "internal/inference/policy.go",
+  "pkg": "./internal/inference/",
+  "run": "TestLocalDeviceMustBeLoopback",
+  "pairs": [["if !LoopbackHost(ep.Hostname()) {", "if false && !LoopbackHost(ep.Hostname()) {"]]
+ },
+ {
+  "name": "effective: the requested preset is used without a grant",
+  "file": "internal/inference/policy.go",
+  "pkg": "./internal/engine/",
+  "run": "TestConfigEditCannotAuthorize",
+  "pairs": [["eff := Effective{Preset: minPreset(req.Preset, granted.Preset), Revision: rev}", "eff := Effective{Preset: req.Preset, Revision: rev}"]]
+ },
+ {
+  "name": "evaluate: a changed provider keeps its authorization",
+  "file": "internal/inference/policy.go",
+  "pkg": "./internal/engine/",
+  "run": "TestChangedEndpointIsRefusedUntilReauthorized",
+  "pairs": [["if ch := Changes(*snap, p); len(ch) > 0 {", "if ch := Changes(*snap, p); false && len(ch) > 0 {"]]
+ },
+ {
+  "name": "evaluate: data categories not enforced",
+  "file": "internal/inference/policy.go",
+  "pkg": "./internal/engine/",
+  "run": "TestReviewerObeysTheSamePolicy",
+  "pairs": [["if missing := diff(r.Categories, eff.Categories); len(missing) > 0 {", "if missing := diff(r.Categories, eff.Categories); false && len(missing) > 0 {"]]
+ },
+ {
+  "name": "evaluate: retention requirement not enforced",
+  "file": "internal/inference/policy.go",
+  "pkg": "./internal/inference/",
+  "run": "TestRetentionRequirementRefusesUnspecified",
+  "pairs": [["if eff.RetentionFixed && !slices.Contains(", "if false && eff.RetentionFixed && !slices.Contains("]]
+ },
+ {
+  "name": "effective: deployment ceiling ignored",
+  "file": "internal/inference/policy.go",
+  "pkg": "./internal/inference/",
+  "run": "TestCeilingCapsEveryProject",
+  "pairs": [["eff.Preset = minPreset(eff.Preset, r.Ceiling)", "_ = r.Ceiling"]]
+ },
+ {
+  "name": "admin: acknowledgment text not checked",
+  "file": "internal/inference/admin.go",
+  "pkg": "./internal/inference/",
+  "run": "TestExpansionNeedsTheAcknowledgmentVerbatim",
+  "pairs": [["case strings.TrimSpace(ch.Acknowledgment) != w.Acknowledgment:", "case false && strings.TrimSpace(ch.Acknowledgment) != w.Acknowledgment:"]]
+ },
+ {
+  "name": "admin: a failed decision write still changes the policy",
+  "file": "internal/inference/admin.go",
+  "pkg": "./internal/inference/",
+  "run": "TestFailedDecisionWriteAuthorizesNothing",
+  "pairs": [["if err := s.Store.AddDecision(d); err != nil {\n\t\treturn nil, fmt.Errorf(\"the authorization was not recorded", "if err := s.Store.AddDecision(d); false && err != nil {\n\t\treturn nil, fmt.Errorf(\"the authorization was not recorded"]]
+ },
+ {
+  "name": "admin: capability not checked",
+  "file": "internal/inference/admin.go",
+  "pkg": "./internal/inference/",
+  "run": "TestActorWithoutCapabilityIsRefused",
+  "pairs": [["if !actor.Can(Capability) {", "if false && !actor.Can(Capability) {"]]
+ },
+ {
+  "name": "admin: a changed endpoint is not an expansion",
+  "file": "internal/inference/admin.go",
+  "pkg": "./internal/inference/",
+  "run": "TestChangedEndpointNeedsRenewedAcknowledgment",
+  "pairs": [[" || len(Changes(prevProvs[i], pr)) > 0 {", " {"]]
+ },
+ {
+  "name": "engine: dispatch check replaced by a stale allow (no revalidation)",
+  "file": "internal/engine/inference.go",
+  "pkg": "./internal/engine/",
+  "run": "TestRevocationStopsWorkAlreadyQueued",
+  "pairs": [["return buildProvider(p, session, e.dispatchCheck(rc.ws.ID, p.Name, role), record)", "return buildProvider(p, session, func(*http.Request) inference.Result { return inference.Result{Allowed: true} }, record)"]]
+ },
+ {
+  "name": "engine: Send preflight removed",
+  "file": "internal/engine/engine.go",
+  "pkg": "./internal/engine/",
+  "run": "TestSelfHostedNeedsAuthorizationThenRuns",
+  "pairs": [["if err := e.checkDataPolicy(app, ws, th.Kind == \"dynamic\" || th.Kind == \"execution\"); err != nil {", "if err := e.checkDataPolicy(app, ws, th.Kind == \"dynamic\" || th.Kind == \"execution\"); false && err != nil {"]]
+ },
+ {
+  "name": "engine: the reviewer builds its own provider outside the policy",
+  "file": "internal/engine/review.go",
+  "pkg": "./internal/engine/",
+  "run": "TestReviewerObeysTheSamePolicy",
+  "pairs": [["base, err := e.providerFor(rc, \"reviewer\", inference.RoleReviewer, p, rc.thread.ID+\"-\"+rc.runID+\"-review\")", "base, err := buildProvider(p, rc.thread.ID+\"-\"+rc.runID+\"-review\", probeCheck(strings.TrimRight(p.BaseURL, \"/\")), nil)"]]
+ },
+ {
+  "name": "api: a settings save can change the inference policy",
+  "file": "internal/api/api.go",
+  "pkg": "./internal/api/",
+  "run": "TestInferenceAuthorizationAPI",
+  "pairs": [["ws.DataPolicy, ws.Inference = a.Projects[i].DataPolicy, a.Projects[i].Inference\n", ""]]
+ },
+ {
+  "name": "store: a rejected attempt counts as the grant in force",
+  "file": "internal/store/inference.go",
+  "pkg": "./cmd/theseus/",
+  "run": "TestHeadlessAuthorizationNeedsTheAcknowledgment",
+  "pairs": [["WHERE project_id=? AND kind<>? ORDER BY seq DESC LIMIT 1", "WHERE project_id=? AND (kind<>? OR 1) ORDER BY seq DESC LIMIT 1"]]
+ }
+]

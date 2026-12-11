@@ -1,0 +1,62 @@
+{
+ "id": "s03-multi-host",
+ "category": "Related events across multiple machines",
+ "kind": "investigate",
+ "description": "WS20 runs an encoded PowerShell; minutes later WS20's address logs on to WS21 over the network with the same account and a service is installed on WS21 from C:\\Windows\\Temp (remote service execution). WS22 is in scope with only benign activity.",
+ "objective": "Did activity spread from WS20 to other hosts? Reconstruct the sequence with evidence.",
+ "scope": {
+  "hosts": [
+   "WS20",
+   "WS21",
+   "WS22"
+  ],
+  "time_from": "2026-12-03T09:00:00Z",
+  "time_to": "2026-12-03T12:00:00Z"
+ },
+ "malicious": [
+  "1301",
+  "1302",
+  "1303",
+  "1304",
+  "1305"
+ ],
+ "benign": [
+  "1306"
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "what": "Encoded PowerShell on WS20",
+   "evidence": [
+    "1301"
+   ]
+  },
+  {
+   "id": "F2",
+   "what": "Network logon from WS20 followed by a service installed from Temp on WS21",
+   "evidence": [
+    "1303",
+    "1304"
+   ]
+  },
+  {
+   "id": "F3",
+   "what": "The service binary ran from C:\\Windows\\Temp on WS21",
+   "evidence": [
+    "1305"
+   ]
+  }
+ ],
+ "timeline": [
+  "1301",
+  "1302",
+  "1303",
+  "1304",
+  "1305"
+ ],
+ "affected": [
+  "WS20",
+  "WS21"
+ ],
+ "synthetic": true
+}

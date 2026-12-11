@@ -1,0 +1,60 @@
+/* Inference authorization. Existing tokens only. No green anywhere: nothing
+   here is a verified safety claim, so nothing reads as "safe". */
+.inf-view { display: grid; gap: 28px; min-width: 0; }
+
+[data-slot=badge].inf-pill { font-weight: 600; }
+[data-slot=badge].inf-neutral { color: var(--text); background: var(--panel-2); }
+[data-slot=badge].inf-network,
+[data-slot=badge].inf-pending { color: var(--inferred); background: var(--inferred-bg); }
+[data-slot=badge].inf-external { color: var(--danger); background: var(--danger-bg); }
+[data-slot=badge].inf-blocked { color: var(--danger); background: var(--danger-bg); }
+
+.inf-now { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-bottom: 8px; }
+.inf-disclosure { margin: 0; font-size: 13px; color: var(--danger); }
+.inf-roles { margin-top: 12px; }
+.inf-roles td { vertical-align: top; }
+
+.inf-form { border: 0; padding: 0; margin: 0; display: grid; gap: 12px; min-width: 0; }
+.inf-legend { font-size: 13px; font-weight: 600; padding: 0; margin-top: 8px; }
+.inf-presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.inf-preset { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; cursor: pointer; border-right: 1px solid var(--border-soft); }
+.inf-preset:last-child { border-right: 0; }
+.inf-preset > span { display: grid; gap: 4px; }
+.inf-preset.on { background: var(--accent-soft); }
+.inf-preset input { margin-top: 3px; accent-color: var(--accent); }
+.inf-checks { display: grid; gap: 8px; }
+.inf-checks .check { align-items: flex-start; }
+.inf-checks .check > span { line-height: 1.45; }
+.inf-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
+.inf-inline { grid-auto-flow: column; justify-content: start; gap: 18px; }
+.inf-off { color: var(--muted); }
+
+.inf-dialog { max-width: 640px; }
+.inf-warning { display: grid; gap: 8px; font-size: 13px; line-height: 1.5; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--danger-bg); color: var(--text); max-height: 40vh; overflow-y: auto; }
+.inf-warning p { margin: 0; }
+.inf-ack { align-items: flex-start; font-weight: 550; line-height: 1.45; }
+
+.inf-decisions { list-style: none; margin: 0; padding: 0; display: grid; }
+.inf-decisions li { display: grid; gap: 4px; padding: 10px 0; border-bottom: 1px solid var(--border-soft); }
+.inf-decisions li:last-child { border-bottom: 0; }
+
+/* The persistent indicator in the page head of every project page. */
+.inf-indicator { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12.5px; }
+.inf-indicator button { all: unset; cursor: pointer; }
+.inf-indicator button:focus-visible { box-shadow: var(--focus); border-radius: var(--radius-sm); }
+.inf-banner { margin: 0 0 12px; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--danger-bg); color: var(--text); font-size: 13px; }
+
+@media (max-width: 760px) {
+  .inf-presets { grid-template-columns: minmax(0, 1fr); }
+  .inf-preset { border-right: 0; border-bottom: 1px solid var(--border-soft); }
+  .inf-preset:last-child { border-bottom: 0; }
+  .inf-cats { grid-template-columns: minmax(0, 1fr); }
+  .inf-inline { grid-auto-flow: row; }
+}
+.inf-indicator { margin-left: auto; }
+.inf-banner { margin: 0 var(--page-gutter) 12px; }
+.inf-view .nowrap { white-space: nowrap; }
+@media (max-width: 760px) {
+  .page-head { flex-wrap: wrap; }
+  .inf-indicator { margin-left: 0; flex-basis: 100%; }
+}

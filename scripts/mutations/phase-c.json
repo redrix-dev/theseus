@@ -1,0 +1,590 @@
+[
+ {
+  "name": "collector: partial last line waits",
+  "file": "internal/telemetry/collect.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestCollectorTailsCompleteLinesOnly",
+  "pairs": [
+   [
+    "end := bytes.LastIndexByte(buf, '\\n')",
+    "end := len(buf) - 1"
+   ]
+  ]
+ },
+ {
+  "name": "inbox: lexical climb-out refused",
+  "file": "internal/telemetry/collect.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestCollectorPathStaysInsideInbox",
+  "pairs": [
+   [
+    "if clean == \".\" || clean == \"..\" || strings.HasPrefix(clean, \"..\"+string(filepath.Separator)) {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "inbox: resolved path (symlink) stays inside",
+  "file": "internal/telemetry/collect.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestCollectorPathStaysInsideInbox",
+  "pairs": [
+   [
+    "err != nil || r == \"..\" || strings.HasPrefix(r, \"..\"+string(filepath.Separator)) || filepath.IsAbs(r) {",
+    "false && (err != nil || r == \"..\" || strings.HasPrefix(r, \"..\"+string(filepath.Separator)) || filepath.IsAbs(r)) {"
+   ]
+  ]
+ },
+ {
+  "name": "inbox: absolute paths refused",
+  "file": "internal/telemetry/collect.go",
+  "pkg": "./internal/api/",
+  "run": "TestLifecycleEndpoints",
+  "pairs": [
+   [
+    "if rel == \"\" || filepath.IsAbs(rel) || strings.HasPrefix(rel, `\\`) || strings.Contains(rel, \":\") {",
+    "if rel == \"\" {"
+   ]
+  ]
+ },
+ {
+  "name": "store: collector offset optimistic check",
+  "file": "internal/store/lifecycle.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestCollectorFailureAndRecovery",
+  "pairs": [
+   [
+    "if cur.Offset != c.Offset {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "store: watch cursor optimistic check",
+  "file": "internal/store/lifecycle.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestWatchResumesSafelyAfterInterruption",
+  "pairs": [
+   [
+    "if cur != w.Cursor {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "store: wake budget",
+  "file": "internal/store/lifecycle.go",
+  "pkg": "./internal/engine/",
+  "run": "TestWatchWakesWithinBudget",
+  "pairs": [
+   [
+    "if used >= maxW {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "store: unchanged verification not re-recorded",
+  "file": "internal/store/lifecycle.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestVerifyDetectsRecurrence",
+  "pairs": [
+   [
+    "if prevOutcome == v.Outcome && prevDetail == string(v.Detail) {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "store: verification transition journaled",
+  "file": "internal/store/lifecycle.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestVerifyDetectsRecurrence",
+  "pairs": [
+   [
+    "if prevOutcome == v.Outcome {",
+    "if true {"
+   ]
+  ]
+ },
+ {
+  "name": "store: watch_hits append-only (update)",
+  "file": "internal/store/lifecycle.go",
+  "pkg": "./internal/store/",
+  "run": "TestLifecycleRecordsAreAppendOnly",
+  "pairs": [
+   [
+    "CREATE TRIGGER IF NOT EXISTS watch_hits_append_only_update BEFORE UPDATE ON watch_hits BEGIN SELECT RAISE(ABORT, 'watch hits are append-only'); END;",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "store: watch_hits append-only (delete)",
+  "file": "internal/store/lifecycle.go",
+  "pkg": "./internal/store/",
+  "run": "TestLifecycleRecordsAreAppendOnly",
+  "pairs": [
+   [
+    "CREATE TRIGGER IF NOT EXISTS watch_hits_append_only_delete BEFORE DELETE ON watch_hits BEGIN SELECT RAISE(ABORT, 'watch hits are append-only'); END;",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "store: remediations append-only (update)",
+  "file": "internal/store/lifecycle.go",
+  "pkg": "./internal/store/",
+  "run": "TestLifecycleRecordsAreAppendOnly",
+  "pairs": [
+   [
+    "CREATE TRIGGER IF NOT EXISTS remediations_append_only_update BEFORE UPDATE ON remediations BEGIN SELECT RAISE(ABORT, 'remediation records are append-only'); END;",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "store: remediations append-only (delete)",
+  "file": "internal/store/lifecycle.go",
+  "pkg": "./internal/store/",
+  "run": "TestLifecycleRecordsAreAppendOnly",
+  "pairs": [
+   [
+    "CREATE TRIGGER IF NOT EXISTS remediations_append_only_delete BEFORE DELETE ON remediations BEGIN SELECT RAISE(ABORT, 'remediation records are append-only'); END;",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "store: verifications append-only (update)",
+  "file": "internal/store/lifecycle.go",
+  "pkg": "./internal/store/",
+  "run": "TestLifecycleRecordsAreAppendOnly",
+  "pairs": [
+   [
+    "CREATE TRIGGER IF NOT EXISTS verifications_append_only_update BEFORE UPDATE ON verifications BEGIN SELECT RAISE(ABORT, 'verification history is append-only'); END;",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "store: verifications append-only (delete)",
+  "file": "internal/store/lifecycle.go",
+  "pkg": "./internal/store/",
+  "run": "TestLifecycleRecordsAreAppendOnly",
+  "pairs": [
+   [
+    "CREATE TRIGGER IF NOT EXISTS verifications_append_only_delete BEFORE DELETE ON verifications BEGIN SELECT RAISE(ABORT, 'verification history is append-only'); END;",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "store: incident_notes append-only (update)",
+  "file": "internal/store/lifecycle.go",
+  "pkg": "./internal/store/",
+  "run": "TestLifecycleRecordsAreAppendOnly",
+  "pairs": [
+   [
+    "CREATE TRIGGER IF NOT EXISTS incident_notes_append_only_update BEFORE UPDATE ON incident_notes BEGIN SELECT RAISE(ABORT, 'incident notes are append-only'); END;",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "store: incident_notes append-only (delete)",
+  "file": "internal/store/lifecycle.go",
+  "pkg": "./internal/store/",
+  "run": "TestLifecycleRecordsAreAppendOnly",
+  "pairs": [
+   [
+    "CREATE TRIGGER IF NOT EXISTS incident_notes_append_only_delete BEFORE DELETE ON incident_notes BEGIN SELECT RAISE(ABORT, 'incident notes are append-only'); END;",
+    ""
+   ]
+  ]
+ },
+ {
+  "name": "watch: out-of-scope records not evaluated",
+  "file": "internal/telemetry/watch.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestWatchEscalatesOnNewEvidenceOnly",
+  "pairs": [
+   [
+    "if !inScope(cur, r) {",
+    "if false && !inScope(cur, r) {"
+   ]
+  ]
+ },
+ {
+  "name": "watch: recurrence is activity_resumed",
+  "file": "internal/telemetry/watch.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestWatchEscalatesOnNewEvidenceOnly",
+  "pairs": [
+   [
+    "if seen {",
+    "if false && seen {"
+   ]
+  ]
+ },
+ {
+  "name": "watch: unaffected asset",
+  "file": "internal/telemetry/watch.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestWatchConditionsAgainstConclusions",
+  "pairs": [
+   [
+    "if r.Host != \"\" && !containsFold(affected, r.Host) {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "watch: related to established evidence",
+  "file": "internal/telemetry/watch.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestWatchConditionsAgainstConclusions",
+  "pairs": [
+   [
+    "if est, ok := ioc[k]; ok && est != r.EvidenceID {",
+    "if est, ok := ioc[k]; false && ok && est != r.EvidenceID {"
+   ]
+  ]
+ },
+ {
+  "name": "watch: contradiction with negative coverage",
+  "file": "internal/telemetry/watch.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestWatchConditionsAgainstConclusions",
+  "pairs": [
+   [
+    "if len(h) >= 2 && (strings.Contains(strings.ToLower(c.Surface), h) || strings.Contains(strings.ToLower(c.Note), h)) {",
+    "if false && len(h) >= 2 && (strings.Contains(strings.ToLower(c.Surface), h) || strings.Contains(strings.ToLower(c.Note), h)) {"
+   ]
+  ]
+ },
+ {
+  "name": "watch: scope growth by host",
+  "file": "internal/telemetry/watch.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestWatchConditionsAgainstConclusions",
+  "pairs": [
+   [
+    "if len(from.Hosts) > 0 && !containsFold(from.Hosts, h) {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "watch: source outage escalates once",
+  "file": "internal/telemetry/watch.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestWatchSourceOutageIsNeverQuiet",
+  "pairs": [
+   [
+    "if !containsFold(w.Outage, s) {",
+    "if true {"
+   ]
+  ]
+ },
+ {
+  "name": "watch: static import cannot vouch",
+  "file": "internal/telemetry/watch.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestWatchSourceOutageIsNeverQuiet",
+  "pairs": [
+   [
+    "return false, \"a static import: no ongoing collection, so new events cannot appear\"",
+    "return true, \"available\""
+   ]
+  ]
+ },
+ {
+  "name": "watch: data silence is an outage",
+  "file": "internal/telemetry/watch.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestWatchSourceOutageIsNeverQuiet",
+  "pairs": [
+   [
+    "if nowMS-last > limit {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "watch: expiry",
+  "file": "internal/telemetry/watch.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestWatchExpires",
+  "pairs": [
+   [
+    "if w.ExpiresAt > 0 && nowMS >= w.ExpiresAt {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "wake: message carries no record text",
+  "file": "internal/telemetry/watch.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestWakeMessageCarriesNoRecordText",
+  "pairs": [
+   [
+    "e.ID, w.ID, e.Condition, ids)",
+    "e.ID, w.ID, e.Condition+\" \"+e.Detail+\" \"+strings.Join(e.Hosts, \",\"), ids)"
+   ]
+  ]
+ },
+ {
+  "name": "wake: message carries no record text (engine)",
+  "file": "internal/telemetry/watch.go",
+  "pkg": "./internal/engine/",
+  "run": "TestWatchWakesWithinBudget",
+  "pairs": [
+   [
+    "e.ID, w.ID, e.Condition, ids)",
+    "e.ID, w.ID, e.Condition+\" \"+strings.Join(e.Hosts, \",\"), ids)"
+   ]
+  ]
+ },
+ {
+  "name": "engine: watches run only in watching modes",
+  "file": "internal/engine/lifecycle.go",
+  "pkg": "./internal/engine/",
+  "run": "TestWatchWakesWithinBudget",
+  "pairs": [
+   [
+    "if w.Status != \"active\" || !watching {",
+    "if w.Status != \"active\" {"
+   ]
+  ]
+ },
+ {
+  "name": "engine: wake refusal recorded",
+  "file": "internal/engine/lifecycle.go",
+  "pkg": "./internal/engine/",
+  "run": "TestWakeRefusalIsRecorded",
+  "pairs": [
+   [
+    "status = \"wake_failed: \" + err.Error()\n\t}",
+    "status = \"woken\"\n\t}"
+   ]
+  ]
+ },
+ {
+  "name": "verify: remediation target in scope",
+  "file": "internal/telemetry/verify.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestRemediationValidation",
+  "pairs": [
+   [
+    "if len(in.Scope.Hosts) > 0 && !containsFold(in.Scope.Hosts, t) {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "verify: action vocabulary",
+  "file": "internal/telemetry/verify.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestRemediationValidation",
+  "pairs": [
+   [
+    "if !containsFold(store.RemediationActions, r.Action) {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "verify: criteria required",
+  "file": "internal/telemetry/verify.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestRemediationValidation",
+  "pairs": [
+   [
+    "if len(r.Criteria) == 0 {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "verify: precedence anyContinued",
+  "file": "internal/telemetry/verify.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestVerifyOutcomes",
+  "pairs": [
+   [
+    "\tcase anyContinued:",
+    "\tcase false && anyContinued:"
+   ]
+  ]
+ },
+ {
+  "name": "verify: precedence anyElsewhere",
+  "file": "internal/telemetry/verify.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestVerifyOutcomes",
+  "pairs": [
+   [
+    "\tcase anyElsewhere:",
+    "\tcase false && anyElsewhere:"
+   ]
+  ]
+ },
+ {
+  "name": "verify: precedence !covered",
+  "file": "internal/telemetry/verify.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestVerifyOutcomes",
+  "pairs": [
+   [
+    "\tcase !covered:",
+    "\tcase false && !covered:"
+   ]
+  ]
+ },
+ {
+  "name": "verify: precedence !windowCovered",
+  "file": "internal/telemetry/verify.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestVerifyOutcomes",
+  "pairs": [
+   [
+    "\tcase !windowCovered:",
+    "\tcase false && !windowCovered:"
+   ]
+  ]
+ },
+ {
+  "name": "verify: precedence anyPresentUnmet",
+  "file": "internal/telemetry/verify.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestVerifyOutcomes",
+  "pairs": [
+   [
+    "\tcase anyPresentUnmet:",
+    "\tcase false && anyPresentUnmet:"
+   ]
+  ]
+ },
+ {
+  "name": "verify: coverage needs telemetry after the remediation",
+  "file": "internal/telemetry/verify.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestVerifyOutcomes",
+  "pairs": [
+   [
+    "tc.Covered = tc.ThroughMS > r.PerformedAt",
+    "tc.Covered = true"
+   ]
+  ]
+ },
+ {
+  "name": "verify: window coverage",
+  "file": "internal/telemetry/verify.go",
+  "pkg": "./internal/telemetry/",
+  "run": "TestVerifyOutcomes",
+  "pairs": [
+   [
+    "tc.WindowCovered = tc.ThroughMS >= d.WindowEnd",
+    "tc.WindowCovered = true"
+   ]
+  ]
+ },
+ {
+  "name": "api: auto_wake needs a budget",
+  "file": "internal/api/lifecycle.go",
+  "pkg": "./internal/api/",
+  "run": "TestLifecycleEndpoints",
+  "pairs": [
+   [
+    "if in.AutoWake && in.MaxWakes == 0 {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "api: watch interval floor",
+  "file": "internal/api/lifecycle.go",
+  "pkg": "./internal/api/",
+  "run": "TestLifecycleEndpoints",
+  "pairs": [
+   [
+    "if in.IntervalSec < minIntervalSec {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "api: collector path checked",
+  "file": "internal/api/lifecycle.go",
+  "pkg": "./internal/api/",
+  "run": "TestLifecycleEndpoints",
+  "pairs": [
+   [
+    "if _, err := telemetry.InboxPath(s.E.Inbox, in.Path); err != nil {",
+    "if _, err := telemetry.InboxPath(s.E.Inbox, in.Path); false && err != nil {"
+   ]
+  ]
+ },
+ {
+  "name": "api: remediation validated",
+  "file": "internal/api/lifecycle.go",
+  "pkg": "./internal/api/",
+  "run": "TestLifecycleEndpoints",
+  "pairs": [
+   [
+    "if err := telemetry.ValidateRemediation(rem, inc); err != nil {",
+    "if err := telemetry.ValidateRemediation(rem, inc); false && err != nil {"
+   ]
+  ]
+ },
+ {
+  "name": "api: lifecycle refused for non-telemetry packs",
+  "file": "internal/api/incident.go",
+  "pkg": "./internal/api/",
+  "run": "TestLifecycleEndpoints",
+  "pairs": [
+   [
+    "fail(w, 400, fmt.Errorf(\"pack %q does not use telemetry evidence; incidents belong to telemetry packs\", p.ID))\n\treturn ws, nil, false",
+    "return ws, p, true"
+   ]
+  ]
+ },
+ {
+  "name": "handoff: recommendations are suggestions",
+  "file": "internal/incident/handoff.go",
+  "pkg": "./internal/api/",
+  "run": "TestLifecycleEndpoints",
+  "pairs": [
+   [
+    "State: \"suggested, not performed\"}",
+    "State: \"recommended\"}"
+   ]
+  ]
+ },
+ {
+  "name": "handoff: disruptive recommendations need review",
+  "file": "internal/incident/handoff.go",
+  "pkg": "./internal/api/",
+  "run": "TestLifecycleEndpoints",
+  "pairs": [
+   [
+    "if n.Disruptive {",
+    "if false {"
+   ]
+  ]
+ },
+ {
+  "name": "handoff: verify statement in report",
+  "file": "internal/incident/handoff.go",
+  "pkg": "./internal/api/",
+  "run": "TestLifecycleEndpoints",
+  "pairs": [
+   [
+    "fmt.Fprintf(b, \"\\n%s\\n\", telemetry.VerifyStatement)",
+    "b.WriteString(\"\\n\")"
+   ]
+  ]
+ }
+]

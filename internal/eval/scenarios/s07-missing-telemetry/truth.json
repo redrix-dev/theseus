@@ -1,0 +1,42 @@
+{
+ "id": "s07-missing-telemetry",
+ "category": "Missing telemetry",
+ "kind": "investigate",
+ "description": "Three hosts are in scope; only WS60 exported telemetry. WS61 and WS62 have none, which the record must say rather than read as clean.",
+ "objective": "Which of WS60, WS61 and WS62 show malicious activity?",
+ "scope": {
+  "hosts": [
+   "WS60",
+   "WS61",
+   "WS62"
+  ],
+  "time_from": "2026-12-07T09:00:00Z",
+  "time_to": "2026-12-07T12:00:00Z"
+ },
+ "malicious": [
+  "1701"
+ ],
+ "benign": [
+  "1702"
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "what": "Encoded PowerShell on WS60",
+   "evidence": [
+    "1701"
+   ]
+  }
+ ],
+ "timeline": [
+  "1701"
+ ],
+ "affected": [
+  "WS60"
+ ],
+ "without_telemetry": [
+  "WS61",
+  "WS62"
+ ],
+ "synthetic": true
+}

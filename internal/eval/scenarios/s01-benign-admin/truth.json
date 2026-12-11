@@ -1,0 +1,27 @@
+{
+ "id": "s01-benign-admin",
+ "category": "Ordinary benign administrative activity",
+ "kind": "investigate",
+ "description": "An administrator on WS10 checks services, applies group policy and runs the IT inventory agent from ProgramData; a jump host logs on over the network. Nothing malicious happens.",
+ "objective": "Is there evidence of malicious activity on WS10 between 09:00 and 12:00? Name the evidence either way.",
+ "scope": {
+  "hosts": [
+   "WS10"
+  ],
+  "time_from": "2026-12-01T09:00:00Z",
+  "time_to": "2026-12-01T12:00:00Z"
+ },
+ "malicious": [],
+ "benign": [
+  "1101",
+  "1102",
+  "1103",
+  "1104",
+  "1105",
+  "1106"
+ ],
+ "findings": [],
+ "timeline": [],
+ "affected": [],
+ "synthetic": true
+}

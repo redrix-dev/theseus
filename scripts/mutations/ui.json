@@ -1,0 +1,65 @@
+[
+ {
+  "name": "headers: no security headers at all",
+  "file": "internal/api/api.go",
+  "pkg": "./internal/api/",
+  "run": "TestResponsesConfineThePageToItsOrigin",
+  "pairs": [["return localOnly(securityHeaders(m))", "return localOnly(m)"]]
+ },
+ {
+  "name": "headers: images may load from any https origin",
+  "file": "internal/api/api.go",
+  "pkg": "./internal/api/",
+  "run": "TestResponsesConfineThePageToItsOrigin",
+  "pairs": [["img-src 'self' data: blob:;", "img-src 'self' data: blob: https:;"]]
+ },
+ {
+  "name": "headers: connect-src dropped, falls back to a loosened default",
+  "file": "internal/api/api.go",
+  "pkg": "./internal/api/",
+  "run": "TestResponsesConfineThePageToItsOrigin",
+  "pairs": [["connect-src 'self'; ", ""], ["\"default-src 'self'; ", "\"default-src 'self' *; "]]
+ },
+ {
+  "name": "state: pack views missing (a SecDef project renders reveng words)",
+  "file": "internal/api/api.go",
+  "pkg": "./internal/api/",
+  "run": "TestStateCarriesEveryPackView",
+  "pairs": [["\t\t\tout[id] = packView(p)\n", "\t\t\t_ = p\n"]]
+ },
+ {
+  "name": "state: telemetry flag wrong",
+  "file": "internal/api/api.go",
+  "pkg": "./internal/api/",
+  "run": "TestStateCarriesEveryPackView",
+  "pairs": [["\"telemetry\":        usesTelemetry(p),", "\"telemetry\":        false,"]]
+ },
+ {
+  "name": "evidence browser: hides ungranted sources from the operator",
+  "file": "internal/api/incident.go",
+  "pkg": "./internal/api/",
+  "run": "TestEvidenceBrowser",
+  "pairs": [["\t\tfor _, src := range sources {\n\t\t\tf.Sources = append(f.Sources, src.Name)\n\t\t}\n\t}\n\tvar probs", "\t\tin, _ := s.E.DB.Incident(ws.ID)\n\t\t_ = sources\n\t\tf.Sources = append(f.Sources, in.Scope.Sources...)\n\t}\n\tvar probs"]]
+ },
+ {
+  "name": "evidence browser: page size uncapped",
+  "file": "internal/api/incident.go",
+  "pkg": "./internal/api/",
+  "run": "TestEvidenceBrowser",
+  "pairs": [["\tf.Limit = min(f.Limit, maxEvidencePage)\n", ""]]
+ },
+ {
+  "name": "evidence browser: a bad time is ignored instead of refused",
+  "file": "internal/api/incident.go",
+  "pkg": "./internal/api/",
+  "run": "TestEvidenceBrowser",
+  "pairs": [["\t\t\t\tprobs = append(probs, fmt.Sprintf(\"%s must be RFC 3339, got %q\", k, v))\n", ""]]
+ },
+ {
+  "name": "evidence browser: open to reverse-engineering projects",
+  "file": "internal/api/incident.go",
+  "pkg": "./internal/api/",
+  "run": "TestEvidenceBrowser",
+  "pairs": [["func (s *Server) listEvidence(w http.ResponseWriter, r *http.Request) {\n\tws, _, ok := s.telemetryProject(w, r)", "func (s *Server) listEvidence(w http.ResponseWriter, r *http.Request) {\n\tws, ok := s.project(w, r)"]]
+ }
+]
